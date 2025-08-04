@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        body{
+            background-color: #cbcbbf;
+        }
+
+        .clock-container{
+           
+           background-color: black;
+           width: 350px;
+           padding: 30px;
+           border-radius: 15px;
+           margin: 100px auto;
+           
+            
+        }
+        .clock-screen{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 90px;
+            background-color: #b8b894;
+            padding: 20px;
+            
+        }
+        .btn-clock{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: #4e4e3c;
+            color: aliceblue;
+            border-radius: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+
+        <div class="clock-screen">
+
+        <div id="hours">00</div>
+        <div>:</div>
+        <div id="minutes">00</div>
+        <div>:</div>
+        <div id="seconds">00</div>
+</div>
+       
+    
+    
+</div>
+    <script>
+      
+      function loadClock(){
+        const hourElements = document.getElementById("hours");
+        const minutesElement = document.getElementById("minutes");
+        const secondsElement = document.getElementById("seconds");
+
+        const date = new Date();
+
+        let hours = date.getHours();
+        hours = hours>12 ? hours - 12: hours;
+         hours = hours <10 ? "0"+ hours: hours;
+
+       
+
+        let minutes = date.getMinutes();
+      minutes = minutes <10 ? "0"+ minutes : minutes;
+
+        let seconds = date.getSeconds();
+         seconds = seconds <10 ? "0"+ seconds : seconds;
+        let amPm = hours >= 12  ? "PM" : "AM"; 
+
+         hourElements.innerHTML = hours;
+         minutesElement.innerHTML = minutes;
+         secondsElement.innerHTML = seconds;
+      }
+
+     setInterval(loadClock,1000);
+    </script>
+</body>
+</html>
